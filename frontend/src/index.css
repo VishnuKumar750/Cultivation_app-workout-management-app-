@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", serif;
+  --font-body: "DM Sans", sans-serif;
+
+  --color-void: #050508;
+  --color-ash: #0e0e14;
+  --color-dusk: #16161f;
+  --color-smoke: #1e1e2a;
+  --color-mist: #2a2a38;
+  --color-slate: #3d3d52;
+  --color-silver: #8888a8;
+  --color-pale: #c4c4d8;
+  --color-ghost: #e8e8f0;
+  --color-pure: #f8f8fc;
+
+  --color-celestial: #7ec8e3;
+  --color-celestial-glow: #a8dff0;
+  --color-celestial-deep: #2a6b8a;
+  --color-celestial-dim: #1a3d52;
+
+  --color-demonic: #e05555;
+  --color-demonic-glow: #f08080;
+  --color-demonic-deep: #8a1a1a;
+  --color-demonic-dim: #3d0e0e;
+
+  --color-gold: #d4a843;
+  --color-gold-glow: #f0c866;
+  --color-xp: #52c278;
+}
+
+* { -webkit-font-smoothing: antialiased; box-sizing: border-box; }
+
+html, body {
+  background: #050508;
+  color: #c4c4d8;
+  font-family: "DM Sans", system-ui, sans-serif;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: #0e0e14; }
+::-webkit-scrollbar-thumb { background: #3d3d52; border-radius: 2px; }
+
+::selection { background: rgba(126,200,227,0.2); color: #a8dff0; }
+
+:focus-visible { outline: 1px solid #7ec8e3; outline-offset: 2px; border-radius: 4px; }
+
+.font-display { font-family: "Cormorant Garamond", serif; }
+
+.glow-celestial { box-shadow: 0 0 30px rgba(126,200,227,0.15), 0 0 80px rgba(126,200,227,0.05); }
+.glow-demonic { box-shadow: 0 0 30px rgba(224,85,85,0.15), 0 0 80px rgba(224,85,85,0.05); }
+.glow-gold { box-shadow: 0 0 30px rgba(212,168,67,0.2), 0 0 80px rgba(212,168,67,0.08); }
+
+.text-glow-celestial { text-shadow: 0 0 24px rgba(126,200,227,0.7); }
+.text-glow-demonic { text-shadow: 0 0 24px rgba(224,85,85,0.7); }
+.text-glow-gold { text-shadow: 0 0 24px rgba(212,168,67,0.7); }
+
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+@keyframes pulse-soft { 0%,100%{opacity:.6} 50%{opacity:1} }
+@keyframes shimmer { 0%{background-position:-200% center} 100%{background-position:200% center} }
+@keyframes rise { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+@keyframes glow-pulse { 0%,100%{box-shadow:0 0 20px rgba(126,200,227,0.1)} 50%{box-shadow:0 0 40px rgba(126,200,227,0.25)} }
+
+.animate-float { animation: float 6s ease-in-out infinite; }
+.animate-pulse-soft { animation: pulse-soft 3s ease-in-out infinite; }
+.animate-rise { animation: rise 0.5s ease forwards; }
